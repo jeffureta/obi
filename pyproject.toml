@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obi-obsidian-bot"
+version = "0.1.0"
+description = "OpenMausBot for cross-device Obsidian vault management via iCloud Drive, backed by obictl."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+obictl = "obictl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["obictl*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
